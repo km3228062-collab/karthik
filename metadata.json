@@ -1,0 +1,6 @@
+{
+  "name": "EMS — Admin Dashboard",
+  "description": "Examination Management System (EMS) Admin Console for managing student login requests, student directory records, and semester examination results.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

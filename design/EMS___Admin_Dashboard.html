@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — EMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="076c1082ff7f5f0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#832700',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Navigation Rail -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-screen">
+      <div class="p-gutter-lg border-b border-light-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">EMS Portal</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex-1 p-gutter-md flex flex-col gap-1">
+        <button type="button" onclick="switchSection(&#39;overview&#39;, this)" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Overview</span>
+        </button>
+        <button type="button" onclick="switchSection(&#39;requests&#39;, this)" class="nav-item flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-lg">Login Requests</span>
+          </span>
+          <span id="nav-pending-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">4</span>
+          </span>
+        </button>
+        <button type="button" onclick="switchSection(&#39;students&#39;, this)" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Manage Students</span>
+        </button>
+        <button type="button" onclick="switchSection(&#39;results&#39;, this)" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg text-left transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-lg">Semester Results</span>
+        </button>
+      </nav>
+
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-body text-label-md">DR</div>
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Dr. R. Sharma</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Exam Controller</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Logout" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-sm md:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Admin Dashboard
+            </h1>
+            <p class="font-body text-label-md text-light-on-surface-variant hidden sm:block" data-design-text-token="label-md">
+              EMS – Examination Management System
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openModal(&#39;upload-result-modal&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-3 sm:px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline">Upload Results</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openModal(&#39;add-student-modal&#39;)" class="shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3 sm:px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Add Student</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Quick Nav -->
+      <div id="mobile-nav" hidden class="lg:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-wrap gap-2">
+        <button type="button" onclick="switchSection(&#39;overview&#39;, this)" class="px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">Overview</button>
+        <button type="button" onclick="switchSection(&#39;requests&#39;, this)" class="px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface font-body text-label-md">Login Requests</button>
+        <button type="button" onclick="switchSection(&#39;students&#39;, this)" class="px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface font-body text-label-md">Manage Students</button>
+        <button type="button" onclick="switchSection(&#39;results&#39;, this)" class="px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface font-body text-label-md">Semester Results</button>
+      </div>
+
+      <main class="flex-1 p-gutter-md md:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 4 KPI Summary Cards -->
+        <section aria-label="Student statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Students</h2>
+              <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">groups</span>
+            </header>
+            <p id="kpi-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1,428</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Approved Students</h2>
+              <span class="material-symbols-outlined text-success text-headline-sm" aria-hidden="true">verified</span>
+            </header>
+            <p id="kpi-approved" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1,364</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pending Login Requests</h2>
+              <span class="material-symbols-outlined text-warning text-headline-sm" aria-hidden="true">pending_actions</span>
+            </header>
+            <p id="kpi-pending" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">42</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rejected Students</h2>
+              <span class="material-symbols-outlined text-light-error text-headline-sm" aria-hidden="true">person_off</span>
+            </header>
+            <p id="kpi-rejected" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">22</p>
+          </article>
+        </section>
+
+        <!-- Pending Login Requests Queue -->
+        <section id="sec-requests" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pending Login &amp; Registration Requests</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Verify student USN and institutional email before granting portal access.</p>
+            </div>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Student Name</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">USN / Register No.</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Email ID</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="requests-tbody" class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Rohan Kulkarni</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">1MS23CS088</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">rohan.k@rit.edu</span></td>
+                  <td class="px-gutter-md py-3">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm"><span data-design-text-token="label-sm">Pending</span></span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" onclick="resolveRequest(this, &#39;approved&#39;)" class="px-3 py-1.5 rounded bg-success text-on-success font-body text-label-md hover:opacity-90">Approve</button>
+                      <button type="button" onclick="resolveRequest(this, &#39;rejected&#39;)" class="px-3 py-1.5 rounded bg-light-error-container text-light-on-error-container font-body text-label-md hover:opacity-90">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Meera Nair</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">1MS23EC031</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">meera.nair@rit.edu</span></td>
+                  <td class="px-gutter-md py-3">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm"><span data-design-text-token="label-sm">Pending</span></span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" onclick="resolveRequest(this, &#39;approved&#39;)" class="px-3 py-1.5 rounded bg-success text-on-success font-body text-label-md hover:opacity-90">Approve</button>
+                      <button type="button" onclick="resolveRequest(this, &#39;rejected&#39;)" class="px-3 py-1.5 rounded bg-light-error-container text-light-on-error-container font-body text-label-md hover:opacity-90">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Karthik Rao</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">1MS23IS019</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">karthik.rao@rit.edu</span></td>
+                  <td class="px-gutter-md py-3">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm"><span data-design-text-token="label-sm">Pending</span></span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" onclick="resolveRequest(this, &#39;approved&#39;)" class="px-3 py-1.5 rounded bg-success text-on-success font-body text-label-md hover:opacity-90">Approve</button>
+                      <button type="button" onclick="resolveRequest(this, &#39;rejected&#39;)" class="px-3 py-1.5 rounded bg-light-error-container text-light-on-error-container font-body text-label-md hover:opacity-90">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Student Directory & Semester Results Split -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Manage Students -->
+          <section id="sec-students" class="xl:col-span-6 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Student Directory</h2>
+              <button type="button" onclick="openModal(&#39;add-student-modal&#39;)" class="font-body text-label-md text-light-primary hover:underline" data-design-text-token="label-md">+ Add Student</button>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Student</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Course / Sem</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md">Manage</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-3">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Ananya Deshmukh</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1MS23CS042</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">B.E. CSE · Sem 5</span></td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" aria-label="Edit Ananya Deshmukh" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                        <button type="button" aria-label="Delete Ananya Deshmukh" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-3">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Siddharth Menon</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1MS23CS095</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">B.E. CSE · Sem 5</span></td>
+                    <td class="px-gutter-md py-3 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" aria-label="Edit Siddharth Menon" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                        <button type="button" aria-label="Delete Siddharth Menon" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Manage & View Semester Results -->
+          <section id="sec-results" class="xl:col-span-6 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Semester Examination Results</h2>
+              <button type="button" onclick="openModal(&#39;upload-result-modal&#39;)" class="font-body text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Upload Marks</button>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">USN</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Semester</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md">Percentage</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Result</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">1MS23CS042</span></td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Semester 5</span></td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">91.33%</span></td>
+                    <td class="px-gutter-md py-3">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm"><span data-design-text-token="label-sm">Pass</span></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface"><span data-design-text-token="mono-md">1MS23CS095</span></td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Semester 5</span></td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">38.50%</span></td>
+                    <td class="px-gutter-md py-3">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm"><span data-design-text-token="label-sm">Fail</span></span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Student Modal -->
+  <div id="add-student-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/40 p-gutter-md">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Add New Student</h3>
+        <button type="button" onclick="closeModal(&#39;add-student-modal&#39;)" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeModal(&#39;add-student-modal&#39;);" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">Student Name</span>
+          <input type="text" required placeholder="Full Name" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">USN / Register Number</span>
+          <input type="text" required placeholder="1MS23CS102" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">Email ID</span>
+          <input type="email" required placeholder="student@rit.edu" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md">
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal(&#39;add-student-modal&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Result Modal -->
+  <div id="upload-result-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/40 p-gutter-md">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Upload Examination Result</h3>
+        <button type="button" onclick="closeModal(&#39;upload-result-modal&#39;)" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeModal(&#39;upload-result-modal&#39;);" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">USN / Register Number</span>
+          <input type="text" required placeholder="1MS23CS042" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">Semester</span>
+          <select class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md">
+            <option>Semester 5</option>
+            <option>Semester 4</option>
+            <option>Semester 3</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface">Subject Code &amp; Marks (out of 100)</span>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" required placeholder="CS501" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+            <input type="number" min="0" max="100" required placeholder="92" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md tabular-nums">
+          </div>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal(&#39;upload-result-modal&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Publish Result</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      nav.hidden = !nav.hidden;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).hidden = false;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).hidden = true;
+    }
+
+    function switchSection(sectionId, btn) {
+      const target = document.getElementById('sec-' + sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function resolveRequest(btn, outcome) {
+      const row = btn.closest('tr');
+      const statusCell = row.children[3];
+      const actionCell = row.children[4];
+      if (outcome === 'approved') {
+        statusCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Approved</span>';
+      } else {
+        statusCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm">Rejected</span>';
+      }
+      actionCell.innerHTML = '<span class="font-body text-label-md text-light-on-surface-variant">Processed</span>';
+    }
+  </script>
+
+
+</body></html>
